@@ -1,0 +1,97 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Inspección furgoneta&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {font-family:Arial;background:#f0f8ff;padding:20px;text-align:center;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.c{max-width:500px;margin:0 auto;background:white;padding:40px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.2);}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1{color:#0066cc;font-size:32px;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.big{font-size:36px;font-weight:bold;margin:20px 0;color:#333;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.momento{font-size:28px;color:#0066cc;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input,textarea,button{width:100%;padding:18px;margin:15px 0;border-radius:12px;font-size:20px;border:2px solid #ddd;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button{background:#0066cc;color:white;border:none;font-size:24px;font-weight:bold;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ok{color:green;font-size:32px;margin-top:30px;font-weight:bold;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="c"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;INSPECCIÓN&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="big" id="matricula_show"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="momento" id="momento_show"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;form id="f"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="hidden" name="matricula" id="matricula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="hidden" name="momento" id="momento"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="padding:20px;background:#f9f9f9;border-radius:12px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label style="font-size:20px;display:block;margin-bottom:10px;"&gt;FOTOS (máximo 10)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="file" name="fotos" multiple accept="image/*" required style="padding:10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;textarea name="c" rows="4" placeholder="Todo OK o describe daños..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button type="submit"&gt;ENVIAR INSPECCIÓN&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="r"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const supabase = window.supabase.createClient(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>'https://mitcuba.supabase.co',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>'sb_publishable_WdMNkZvNlJ-bvLwU7Fs1Cg_1lPyPyVL'</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const p = new URLSearchParams(location.search);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const mat = p.get('matricula') || 'ERROR';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const mom = p.get('momento') || 'recogida';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('matricula').value = mat;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('momento').value = mom;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('matricula_show').textContent = mat;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('momento_show').textContent = mom==='recogida'?'RECOGIDA':'DEVOLUCIÓN';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('f').onsubmit = async e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const files = e.target.fotos.files;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const urls = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (let f of files) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const {data} = await supabase.storage</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.from('inspecciones')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.upload(`${mat}/${Date.now()}_${f.name}`, f);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (data) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const url = supabase.storage.from('inspecciones').getPublicUrl(data.path).data.publicUrl;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>urls.push(url);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const {error} = await supabase.from('damage_reports').insert({</p>
+<p class="p1"><span class="Apple-converted-space">      </span>matricula: mat,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>momento: mom,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fotos_json: urls,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>comentario_danos: e.target.c.value || 'Todo OK'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('r').innerHTML = error<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>? `&lt;p style="color:red"&gt;Error: ${error.message}&lt;/p&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">      </span>: '&lt;p class="ok"&gt;¡INSPECCIÓN ENVIADA!&lt;/p&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
